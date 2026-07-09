@@ -173,7 +173,7 @@ class DeepGraphConv_Surv(torch.nn.Module):
 
 
 class PatchGCN_Surv(torch.nn.Module):
-    def __init__(self, input_dim=768, num_layers=4, edge_agg='spatial', multires=False, resample=0,
+    def __init__(self, input_dim=1536, num_layers=4, edge_agg='spatial', multires=False, resample=0,
                  fusion=None, num_features=768, hidden_dim=128, linear_dim=64, use_edges=False, pool=False,
                  dropout=0.25, n_classes=4):
         super(PatchGCN_Surv, self).__init__()
@@ -188,7 +188,7 @@ class PatchGCN_Surv(torch.nn.Module):
         if self.resample > 0:
             self.fc = nn.Sequential(*[nn.Dropout(self.resample), nn.Linear(768, 256), nn.ReLU(), nn.Dropout(0.25)])
         else:
-            self.fc = nn.Sequential(*[nn.Linear(768, 128), nn.ReLU(), nn.Dropout(0.25)])
+            self.fc = nn.Sequential(*[nn.Linear(1536, 128), nn.ReLU(), nn.Dropout(0.25)])
 
         self.layers = torch.nn.ModuleList()
         for i in range(1, self.num_layers + 1):
@@ -206,18 +206,19 @@ class PatchGCN_Surv(torch.nn.Module):
 
         self.classifier = torch.nn.Linear(hidden_dim * 4, n_classes)
 
-    def forward(self, x): #**kwargs
-        data = x#kwargs['x_path']
-
+    def forward(self, x_img_256,x_img_256_edge): #**kwargs
+        # data = x#kwargs['x_path']
+        x_img_cnn_edge = x_img_256_edge
+        x_img_cnn = x_img_256
         if self.edge_agg == 'spatial':
-            edge_index = data.x_img_cnn_edge#edge_index
-        elif self.edge_agg == 'latent':
-            edge_index = data.edge_latent
+            edge_index = x_img_cnn_edge#edge_index
+        # elif self.edge_agg == 'latent':
+        #     edge_index = data.edge_latent
 
-        batch = data.batch
+        # batch = data.batch
         edge_attr = None
 
-        x = self.fc(data.x_img_cnn)
+        x = self.fc(x_img_cnn)
         x_ = x
 
         x = self.layers[0].conv(x_, edge_index, edge_attr)
