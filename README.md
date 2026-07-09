@@ -59,13 +59,8 @@ The framework combines multiscale graph representations using graph neural netwo
 </p>
 
 <a href="https://github.com/panliangrui/DiMAGE/blob/main/figures/tu8.jpg">
-  <img src="./figures/tu8.jpg" alt="DiMAGE interpretability and biological validation" width="100%">
+  <img src="https://github.com/panliangrui/DiMAGE/blob/main/figures/tu8.jpg" alt="DiMAGE interpretability and biological validation" width="100%">
 </a>
-
-<p align="center">
-  <b>Figure 2. Interpretability and biological validation.</b><br>
-  Attention maps, high-attention regions, spatial tumour microenvironment analysis and virtual immune profiling are used to interpret model predictions.
-</p>
 
 ---
 
@@ -135,11 +130,7 @@ conda activate dimage
 
 ### 3. Install dependencies
 
-```bash
-pip install -r requirements.txt
-```
-
-If `requirements.txt` is not available in the current release, install the core packages manually:
+please install the core packages manually:
 
 ```bash
 pip install numpy pandas scipy scikit-learn h5py tqdm matplotlib seaborn lifelines
@@ -381,6 +372,8 @@ For external validation and prospective silent testing, the trained model should
 
 ---
 
+Our website for predicting the response to immunotherapy for intrahepatic cholangiocarcinoma is available at https://frp-van.com:12619/.
+
 ## Reported performance
 
 In the current manuscript version, DiMAGE achieved stable performance in retrospective development, multicentre external validation and prospective silent testing.
@@ -453,33 +446,11 @@ Reference: [GigaTIME](https://www.cell.com/cell/fulltext/S0092-8674(25)01312-1)
 
 ---
 
-## Ablation experiments
-
-Ablation experiments evaluate the contribution of each core component.
-
-| Variant | Removed component | Purpose |
-|---|---|---|
-| Full DiMAGE | None | Complete multiscale graph-enhanced MoE framework |
-| w/o cell graph | Cell-level TME graph | Tests the value of cell-level spatial microenvironment modelling |
-| w/o low-scale branch | Low-magnification branch | Tests the contribution of global tissue architecture |
-| w/o high-scale branch | High-magnification branch | Tests the contribution of local morphology |
-| w/o MoE fusion | Agreement–disagreement MoE | Tests adaptive cross-view evidence fusion |
-| w/o graph diffusion | Graph diffusion module | Tests neighbourhood-aware spatial propagation |
-| w/o heterogeneity pooling | Mean/max/std heterogeneity pooling | Tests explicit modelling of intra-slide morphological heterogeneity |
-
-Recommended reporting metrics:
-
-```text
-AUC, AUPRC, accuracy, sensitivity, specificity, PPV, NPV, F1 score, ΔAUC and ΔAUPRC.
-```
-
----
-
 ## Dataset availability
 
 Raw WSIs and clinical records cannot be publicly released because they contain sensitive patient information and are protected by institutional data-use agreements.
 
-De-identified feature-level data or example files may be shared for academic use subject to institutional review board approval, data-use agreements and privacy protection policies.
+De-identified feature-level data or example files may be shared for academic use subject to institutional review board approval, data-use agreements and privacy protection policies(https://huggingface.co/datasets/LiangruiPan/DiMAGE/).
 
 For academic collaboration, please contact:
 
